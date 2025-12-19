@@ -1,0 +1,46 @@
+h1 {
+    text-align: center;
+    color: #333;
+    font-family: Arial, sans-serif;
+    margin-top: 20px;
+}
+#buttons{
+    display: flex;
+    flex-direction: column; /* stack buttons vertically */
+    justify-content: center;
+    align-items: center; /* center buttons horizontally */
+    gap: 12px;
+    width: 220px; /* container width for consistent button sizing */
+    margin: 40px auto; /* center container on page */
+}
+#buttons button{
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    width: 100%;
+    text-align: center;
+}
+#blubtn{
+    background-color: #3498db;
+    color: white;
+    border: none;
+    border-radius: 5px;
+}
+#redbtn{
+    background-color: #e74c3c;
+    color: white;
+    border: none;
+    border-radius: 5px;
+}
+#yellowbtn{
+    background-color: #f1c40f;
+    color: white;
+    border: none;
+    border-radius: 5px;
+}
+#blackbtn{
+    background-color: #000000;
+    color: white;
+    border: none;
+    border-radius: 5px;
+}

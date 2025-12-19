@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>color change </title>
+    <link rel="stylesheet" href="index.css">
+
+</head>
+<body>
+    <h1> COLOR CHANGE </h1>
+     <div id="buttons">
+        
+        <button id="blubtn">Blue</button>
+        <button id="yellowbtn">Yellow</button>
+        <button id="blackbtn">Black</button>
+        <button id="redbtn">Red</button>
+     </div>
+
+     <script>
+     // make #buttons buttons change the page background to the button color
+     (function(){
+         document.addEventListener('DOMContentLoaded', function(){
+             const buttons = document.querySelectorAll('#buttons button');
+             function applyColor(color){
+                 document.body.style.transition = 'background-color .35s ease, color .2s ease';
+                 document.body.style.backgroundColor = color;
+                 // compute readable text color
+                 try{
+                     const nums = color.match(/\d+/g).map(Number);
+                     const luma = (0.2126*nums[0] + 0.7152*nums[1] + 0.0722*nums[2]) / 255;
+                     document.body.style.color = luma < 0.6 ? '#ffffff' : '#111111';
+                 }catch(e){ /* ignore */ }
+                 try{ localStorage.setItem('bgColor', color); }catch(e){}
+             }
+
+             buttons.forEach(btn => btn.addEventListener('click', function(){
+                 // read computed button background (works for hex or rgb in CSS)
+                 const color = getComputedStyle(btn).backgroundColor;
+                 applyColor(color);
+             }));
+
+             // restore saved color
+             const saved = localStorage.getItem('bgColor');
+             if(saved) applyColor(saved);
+         });
+     })();
+     </script>
+</body>
+</html>
